@@ -1,0 +1,41 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "description": "Shared Renovate preset for Swayam's repositories",
+    "extends": [
+        "config:best-practices",
+        "helpers:pinGitHubActionDigestsToSemver",
+        "schedule:weekly",
+        "group:allNonMajor",
+        ":automergeStableNonMajor",
+        ":automergeDigest"
+    ],
+    "timezone": "Asia/Kolkata",
+    "minimumReleaseAge": "3 days",
+    "prHourlyLimit": 0,
+    "platformCommit": "enabled",
+    "platformAutomerge": false,
+    "automergeStrategy": "squash",
+    "pinDigest": {
+        "automerge": true,
+        "minimumReleaseAge": null
+    },
+    "lockFileMaintenance": {
+        "automerge": true
+    },
+    "vulnerabilityAlerts": {
+        "labels": ["security"]
+    },
+    "packageRules": [
+        {
+            "description": "A group only automerges when every update in it can, so 0.x updates get their own PR",
+            "matchCurrentVersion": "/^0/",
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "0.x dependencies"
+        },
+        {
+            "description": "Digest bumps rebuild the same version, so batch them into one PR",
+            "matchUpdateTypes": ["digest", "pinDigest"],
+            "groupName": "digests"
+        }
+    ]
+}
